@@ -1,45 +1,19 @@
 {
   "version": 2,
   "builds": [
-    {
-      "src": "tiru-travels-backend/server.js",
-      "use": "@vercel/node"
-    },
-    {
-      "src": "tiru-travels-frontend/**",
-      "use": "@vercel/static"
-    }
+    {"src": "tiru-travels-backend/server.js", "use": "@vercel/node"},
+    {"src": "tiru-travels-frontend/**", "use": "@vercel/static"}
   ],
   "routes": [
-    {
-      "src": "/",
-      "dest": "/tiru-travels-frontend/tiru-travels.html"
-    },
-    {
-      "src": "/api/(.*)",
-      "dest": "/tiru-travels-backend/server.js"
-    },
-    {
-      "src": "/admin-dashboard.html",
-      "dest": "/tiru-travels-backend/admin-dashboard.html"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/tiru-travels-frontend/tiru-travels.html"
-    }
+    {"src": "/", "dest": "/tiru-travels-frontend/tiru-travels.html"},
+    {"src": "/login.html", "dest": "/tiru-travels-frontend/login.html"},
+    {"src": "/signup.html", "dest": "/tiru-travels-frontend/signup.html"},
+    {"src": "/api/(.*)", "dest": "/tiru-travels-backend/server.js"},
+    {"src": "/admin-dashboard.html", "dest": "/tiru-travels-backend/admin-dashboard.html"},
+    {"src": "/(.*)", "dest": "/tiru-travels-frontend/tiru-travels.html"}
   ],
   "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "s-maxage=0, max-age=0"
-        }
-      ]
-    }
+    {"source": "/(.*)", "headers": [{"key": "Cache-Control", "value": "s-maxage=0, max-age=0"}]}
   ],
-  "env": {
-    "NODE_ENV": "production"
-  }
+  "env": {"NODE_ENV": "production"}
 }
