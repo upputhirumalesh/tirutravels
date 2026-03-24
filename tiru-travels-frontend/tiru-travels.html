@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiru Travels | Premium Cab Booking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --gold: #C9A84C;
+            --gold-light: #E8C96A;
+            --gold-dim: rgba(201,168,76,0.15);
+            --navy: #06101E;
+            --navy-mid: #0C1D32;
+            --navy-card: #101F34;
+            --navy-light: #162844;
+            --text: #EEF0F5;
+            --text-muted: #7A8FA8;
+            --border: rgba(201,168,76,0.18);
+            --border-subtle: rgba(255,255,255,0.07);
+            --white: #ffffff;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--navy);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: var(--navy); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+
+        /* NOISE OVERLAY */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.4;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+
+        /* ─── HEADER ─────────────────────────────────── */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 0;
+            transition: all 0.4s ease;
+        }
+        header.scrolled {
+            background: rgba(6, 16, 30, 0.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 72px;
+        }
+        .logo {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+        .logo-main {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 3px;
+        }
+        .logo-sub {
+            font-size: 0.55rem;
+            letter-spacing: 4px;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0; bottom: -4px;
+            width: 0; height: 1px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .btn {
+            padding: 11px 28px;
+            border-radius: 3px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            display: inline-block;
+            font-family: 'DM Sans', sans-serif;
+        }
+        .btn-primary {
+            background: var(--gold);
+            color: var(--navy);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: white;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(201,168,76,0.35); }
+        .btn-primary:hover::after { opacity: 0.08; }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--border);
+        }
+        .btn-outline:hover { background: var(--gold-dim); border-color: var(--gold); }
+
+        /* ─── HERO ───────────────────────────────────── */
+        #home {
+            position: relative;
+            height: 100vh;
+            min-height: 680px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(to bottom, rgba(6,16,30,0.55) 0%, rgba(6,16,30,0.82) 100%),
+                url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&q=80&w=1920') center/cover no-repeat;
+            transform: scale(1.05);
+            animation: heroZoom 18s ease-in-out infinite alternate;
+        }
+        @keyframes heroZoom {
+            from { transform: scale(1.05); }
+            to { transform: scale(1.12); }
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 720px;
+            padding: 0 20px;
+            animation: fadeUp 1s ease both;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--gold-dim);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            padding: 7px 18px;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 24px;
+        }
+        .hero-badge span { width: 5px; height: 5px; background: var(--gold); border-radius: 50%; display: inline-block; animation: pulse 2s ease infinite; }
+        @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 7vw, 5.5rem);
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+        .hero-content h1 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+        .hero-subtitle {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 42px;
+            letter-spacing: 0.5px;
+        }
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .hero-stats {
+            position: absolute;
+            bottom: 48px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 60px;
+            z-index: 2;
+            animation: fadeUp 1.2s 0.3s ease both;
+        }
+        .stat-item { text-align: center; }
+        .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            line-height: 1;
+        }
+        .stat-label { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-top: 4px; }
+
+        /* ─── SECTION COMMONS ────────────────────────── */
+        section { padding: 110px 0; position: relative; }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 14px;
+        }
+        .section-title { margin-bottom: 60px; }
+        .section-title.centered { text-align: center; }
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            color: var(--white);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        .section-title h2 span { color: var(--gold); font-style: italic; }
+        .gold-line {
+            width: 40px; height: 2px;
+            background: linear-gradient(90deg, var(--gold), transparent);
+            margin-top: 16px;
+        }
+        .centered .gold-line { margin: 16px auto 0; }
+
+        /* ─── SERVICES ───────────────────────────────── */
+        #services { background: var(--navy-mid); }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .service-card {
+            background: var(--navy-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 44px 36px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: default;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        .service-card:hover { border-color: var(--border); transform: translateY(-6px); background: var(--navy-light); }
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-icon {
+            width: 56px; height: 56px;
+            border-radius: 6px;
+            background: var(--gold-dim);
+            border: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem;
+            color: var(--gold);
+            margin-bottom: 24px;
+        }
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            color: var(--white);
+            margin-bottom: 12px;
+        }
+        .service-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
+        .service-num {
+            position: absolute;
+            bottom: 28px; right: 28px;
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: rgba(201,168,76,0.05);
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        /* ─── CARS ───────────────────────────────────── */
+        #cars { background: var(--navy); }
+        .car-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 28px;
+        }
+        .car-card {
+            background: var(--navy-card);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            transition: all 0.35s ease;
+            position: relative;
+        }
+        .car-card.selected { border-color: var(--gold); }
+        .car-card:hover { border-color: var(--border); transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+        .car-img-wrap { position: relative; overflow: hidden; }
+        .car-img {
+            height: 220px; width: 100%; object-fit: cover;
+            transition: transform 0.5s ease;
+            display: block;
+        }
+        .car-card:hover .car-img { transform: scale(1.04); }
+        .car-img-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(6,16,30,0.7) 0%, transparent 60%);
+        }
+        .car-tag-float {
+            position: absolute;
+            top: 16px; right: 16px;
+            background: var(--gold);
+            color: var(--navy);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            padding: 5px 14px;
+            border-radius: 50px;
+        }
+        .car-info { padding: 28px 28px 24px; }
+        .car-name-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+        .car-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--white);
+        }
+        .price-list {
+            background: var(--navy-mid);
+            border-radius: 6px;
+            padding: 14px 18px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-subtle);
+        }
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 0;
+            font-size: 0.88rem;
+        }
+        .price-row:not(:last-child) { border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px; margin-bottom: 5px; }
+        .price-row span:first-child { color: var(--text-muted); }
+        .price-row span:last-child { color: var(--gold); font-weight: 600; font-size: 1rem; }
+
+        /* ─── BOOKING ─────────────────────────────────── */
+        #booking { background: var(--navy-mid); }
+        .booking-container {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 36px;
+            align-items: start;
+        }
+        .form-card {
+            background: var(--navy-card);
+            padding: 44px;
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .form-group { display: flex; flex-direction: column; }
+        .form-group.full { grid-column: span 2; }
+        label {
+            margin-bottom: 8px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        input, select {
+            padding: 13px 16px;
+            background: var(--navy-mid);
+            border: 1px solid var(--border-subtle);
+            border-radius: 5px;
+            color: var(--white);
+            outline: none;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.92rem;
+            transition: border-color 0.3s;
+        }
+        input::placeholder { color: #3d5470; }
+        input:focus, select:focus { border-color: var(--gold); background: var(--navy-light); }
+        select option { background: var(--navy-mid); }
+
+        /* Summary Box */
+        #summary-box {
+            background: var(--navy-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            position: sticky;
+            top: 100px;
+        }
+        .summary-header {
+            background: linear-gradient(135deg, var(--gold-dim), rgba(201,168,76,0.05));
+            padding: 24px 28px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .summary-header h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--white);
+            font-size: 1.15rem;
+        }
+        .summary-icon { color: var(--gold); font-size: 1rem; }
+        .summary-body { padding: 28px; }
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-subtle);
+            font-size: 0.9rem;
+        }
+        .summary-item span:first-child { color: var(--text-muted); }
+        .summary-item span:last-child { color: var(--text); font-weight: 500; }
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0 0;
+            margin-top: 4px;
+        }
+        .total-label { font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); }
+        .total-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--gold);
+            font-weight: 700;
+        }
+        .summary-footer { padding: 0 28px 28px; }
+        .confirm-btn {
+            width: 100%;
+            padding: 15px;
+            border-radius: 5px;
+            background: var(--gold);
+            color: var(--navy);
+            font-weight: 700;
+            font-size: 0.88rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            transition: all 0.3s;
+        }
+        .confirm-btn:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(201,168,76,0.35); }
+
+        /* ─── WHY US / STRIP ──────────────────────────── */
+        #why {
+            background: var(--navy);
+            padding: 80px 0;
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        .why-item {
+            text-align: center;
+            padding: 36px 20px;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        .why-item:hover { background: var(--navy-card); }
+        .why-item i { font-size: 1.8rem; color: var(--gold); margin-bottom: 14px; display: block; }
+        .why-item h4 { font-size: 0.95rem; color: var(--white); margin-bottom: 8px; font-weight: 600; }
+        .why-item p { font-size: 0.82rem; color: var(--text-muted); }
+
+        /* ─── FOOTER ──────────────────────────────────── */
+        footer {
+            background: var(--navy-mid);
+            border-top: 1px solid var(--border-subtle);
+            padding: 56px 0 32px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+        .footer-brand p { color: var(--text-muted); font-size: 0.88rem; margin-top: 16px; line-height: 1.8; max-width: 280px; }
+        .footer-col h4 {
+            font-size: 0.72rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .footer-col ul a { color: var(--text-muted); text-decoration: none; font-size: 0.88rem; transition: color 0.3s; }
+        .footer-col ul a:hover { color: var(--gold); }
+        .footer-bottom {
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* ─── FLOATING ────────────────────────────────── */
+        .floating-btns {
+            position: fixed;
+            bottom: 32px; right: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 999;
+        }
+        .float-btn {
+            width: 54px; height: 54px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        .wa-btn { background: #25D366; }
+        .call-btn { background: #1a6bcc; }
+        .float-btn:hover { transform: scale(1.12) translateY(-2px); }
+
+        /* ─── LOADER ──────────────────────────────────── */
+        #loader {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(6,16,30,0.92);
+            backdrop-filter: blur(8px);
+            z-index: 9999;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .loader-ring {
+            width: 56px; height: 56px;
+            border: 3px solid var(--border-subtle);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin 0.9s linear infinite;
+        }
+        .loader-ring-2 {
+            width: 40px; height: 40px;
+            border: 2px solid var(--border-subtle);
+            border-bottom-color: var(--gold-light);
+            border-radius: 50%;
+            animation: spin 1.4s linear infinite reverse;
+            margin-top: -48px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .loader-text { margin-top: 28px; font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+
+        /* ─── MOBILE MENU ────────────────────────────── */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 6px;
+            background: none;
+            border: none;
+        }
+        .hamburger span { width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: 0.3s; display: block; }
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 0;
+            background: rgba(6,16,30,0.98);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .mobile-menu a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 16px 28px;
+            border-bottom: 1px solid var(--border-subtle);
+            display: block;
+            transition: color 0.2s, background 0.2s;
+        }
+        .mobile-menu a:hover { color: var(--gold); background: var(--gold-dim); }
+        .mobile-menu.open { display: flex; }
+
+        /* ─── RESPONSIVE TABLET ──────────────────────── */
+        @media (max-width: 960px) {
+            .nav-links { display: none; }
+            header .btn-outline { display: none; }
+            .hamburger { display: flex; }
+
+            .why-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+            .footer-brand { grid-column: span 2; }
+
+            .booking-container { grid-template-columns: 1fr; }
+            #summary-box { position: static; }
+        }
+
+        /* ─── RESPONSIVE MOBILE ──────────────────────── */
+        @media (max-width: 640px) {
+            .container { padding: 0 18px; }
+
+            /* Header */
+            nav { height: 62px; }
+            .logo-main { font-size: 1.2rem; }
+            header .btn-primary { padding: 9px 18px; font-size: 0.78rem; }
+
+            /* Hero */
+            #home { height: 100svh; min-height: 600px; }
+            .hero-content h1 { font-size: 2.4rem; }
+            .hero-subtitle { font-size: 0.88rem; }
+            .hero-badge { font-size: 0.65rem; padding: 6px 14px; }
+            .hero-actions { flex-direction: column; align-items: center; gap: 12px; }
+            .hero-actions .btn { width: 100%; max-width: 280px; text-align: center; }
+            .hero-stats {
+                bottom: 28px;
+                gap: 0;
+                width: 100%;
+                left: 0;
+                transform: none;
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                padding: 0 18px;
+            }
+            .stat-item { padding: 0 10px; }
+            .stat-num { font-size: 1.5rem; }
+            .stat-label { font-size: 0.62rem; }
+
+            /* Sections */
+            section { padding: 70px 0; }
+            #why { padding: 56px 0; }
+            .section-title h2 { font-size: 1.8rem; }
+
+            /* Why strip */
+            .why-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+            .why-item { padding: 24px 14px; }
+            .why-item i { font-size: 1.4rem; }
+            .why-item h4 { font-size: 0.85rem; }
+            .why-item p { font-size: 0.75rem; }
+
+            /* Services */
+            .services-grid { grid-template-columns: 1fr; gap: 16px; }
+            .service-card { padding: 32px 28px; }
+
+            /* Cars */
+            .car-grid { grid-template-columns: 1fr; gap: 20px; }
+            .car-img { height: 190px; }
+
+            /* Booking form */
+            .form-card { padding: 28px 20px; }
+            .form-grid { grid-template-columns: 1fr; gap: 16px; }
+            .form-group.full { grid-column: span 1; }
+            input, select { font-size: 16px; /* prevents iOS zoom */ }
+
+            /* Summary */
+            .summary-body { padding: 20px; }
+            .summary-footer { padding: 0 20px 20px; }
+            .total-price { font-size: 1.8rem; }
+
+            /* Footer */
+            .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+            .footer-brand { grid-column: span 1; }
+            .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+
+            /* Floating btns */
+            .floating-btns { bottom: 20px; right: 18px; gap: 10px; }
+            .float-btn { width: 48px; height: 48px; font-size: 1.1rem; }
+        }
+
+        @media (max-width: 360px) {
+            .hero-content h1 { font-size: 2rem; }
+            .stat-num { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOADER -->
+    <div id="loader">
+        <div class="loader-ring"></div>
+        <div class="loader-ring-2"></div>
+        <p class="loader-text">Confirming Your Ride</p>
+    </div>
+
+    <!-- HEADER -->
+    <header id="header">
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <span class="logo-main">TIRU TRAVELS</span>
+                    <span class="logo-sub">Premium Cab Service</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#cars">Fleet</a></li>
+                    <li><a href="#booking">Booking</a></li>
+                </ul>
+                <div style="display:flex;gap:12px;align-items:center;">
+                    <a href="tel:+919876543210" class="btn btn-outline" style="display:flex;align-items:center;gap:8px;">
+                        <i class="fas fa-phone" style="font-size:0.8rem;"></i> Call Now
+                    </a>
+<a href="#booking" class="btn btn-primary">Book a Ride</a>
+onclick="handleLoginClick()"
+onclick="handleSignupClick()"
+                    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+            </nav>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#services" onclick="toggleMenu()">Services</a>
+            <a href="#cars" onclick="toggleMenu()">Fleet</a>
+            <a href="#booking" onclick="toggleMenu()">Book a Ride</a>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span></span> Est. 2024 &nbsp;·&nbsp; Tirupati & Beyond
+            </div>
+            <h1>Travel in <em>Luxury,</em><br>Arrive in Style</h1>
+            <p class="hero-subtitle">Premium cab service with professional drivers — local trips, outstation & hourly packages</p>
+            <div class="hero-actions">
+<a href="#cars" class="btn btn-primary">Explore Fleet</a>
+                <a href="#booking" class="btn btn-outline">Book Now</a>
+                <a href="login.html" class="btn btn-primary" style="font-size:0.85rem;">Login</a>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <div class="stat-num">500+</div>
+                <div class="stat-label">Happy Rides</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">3</div>
+                <div class="stat-label">Vehicle Types</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">24/7</div>
+                <div class="stat-label">Available</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY US -->
+    <section id="why">
+        <div class="container">
+            <div class="why-grid">
+                <div class="why-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Safe & Reliable</h4>
+                    <p>Verified drivers, GPS tracked rides every trip</p>
+                </div>
+                <div class="why-item">
+                    <i class="fas fa-star"></i>
+                    <h4>Premium Fleet</h4>
+                    <p>Clean, well-maintained Sedan, SUV & Innova</p>
+                </div>
+                <div class="why-item">
+                    <i class="fas fa-tag"></i>
+                    <h4>Transparent Pricing</h4>
+                    <p>No hidden charges — pay exactly what's shown</p>
+                </div>
+                <div class="why-item">
+                    <i class="fas fa-headset"></i>
+                    <h4>24/7 Support</h4>
+                    <p>Instant WhatsApp & call support, always</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+        <div class="container">
+            <div class="section-title centered">
+                <span class="section-tag">What We Offer</span>
+                <h2>Our <span>Services</span></h2>
+                <div class="gold-line"></div>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-city"></i></div>
+                    <h3>Local Trips</h3>
+                    <p>Efficient city travel for your daily commutes, errands, and appointments across town.</p>
+                    <div class="service-num">01</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-route"></i></div>
+                    <h3>Outstation</h3>
+                    <p>Safe, comfortable inter-city travel with expert drivers who know every route.</p>
+                    <div class="service-num">02</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-clock"></i></div>
+                    <h3>Hourly Packages</h3>
+                    <p>Flexible hourly rentals — ideal for business meetings, airport transfers, or sightseeing.</p>
+                    <div class="service-num">03</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FLEET / CARS -->
+    <section id="cars">
+        <div class="container">
+            <div class="section-title centered">
+                <span class="section-tag">Our Fleet</span>
+                <h2>Choose Your <span>Luxury</span></h2>
+                <div class="gold-line"></div>
+            </div>
+            <div class="car-grid">
+
+                <div class="car-card" id="card-sedan">
+                    <div class="car-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1550355291-bbee04a92027?auto=format&fit=crop&q=80&w=800" alt="Sedan" class="car-img">
+                        <div class="car-img-overlay"></div>
+                        <span class="car-tag-float">4 Seater</span>
+                    </div>
+                    <div class="car-info">
+                        <div class="car-name-row">
+                            <h3>Sedan</h3>
+                        </div>
+                        <div class="price-list">
+                            <div class="price-row"><span>Per KM</span><span>₹12</span></div>
+                            <div class="price-row"><span>Per Hour</span><span>₹250</span></div>
+                        </div>
+                        <button class="btn btn-primary" style="width:100%;" onclick="selectCar('Sedan', 12, 250, 'card-sedan', 'Sedan')">Select Sedan</button>
+                    </div>
+                </div>
+
+                <div class="car-card" id="card-suv">
+                    <div class="car-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&q=80&w=800" alt="SUV" class="car-img">
+                        <div class="car-img-overlay"></div>
+                        <span class="car-tag-float">6 Seater</span>
+                    </div>
+                    <div class="car-info">
+                        <div class="car-name-row">
+                            <h3>SUV</h3>
+                        </div>
+                        <div class="price-list">
+                            <div class="price-row"><span>Per KM</span><span>₹18</span></div>
+                            <div class="price-row"><span>Per Hour</span><span>₹400</span></div>
+                        </div>
+                        <button class="btn btn-primary" style="width:100%;" onclick="selectCar('SUV', 18, 400, 'card-suv', 'SUV')">Select SUV</button>
+                    </div>
+                </div>
+
+                <div class="car-card" id="card-innova">
+                    <div class="car-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&q=80&w=800" alt="Innova" class="car-img">
+                        <div class="car-img-overlay"></div>
+                        <span class="car-tag-float">7 Seater</span>
+                    </div>
+                    <div class="car-info">
+                        <div class="car-name-row">
+                            <h3>Innova Crystal</h3>
+                        </div>
+                        <div class="price-list">
+                            <div class="price-row"><span>Per KM</span><span>₹20</span></div>
+                            <div class="price-row"><span>Per Hour</span><span>₹450</span></div>
+                        </div>
+                        <button class="btn btn-primary" style="width:100%;" onclick="selectCar('Innova Crystal', 20, 450, 'card-innova', 'Innova')">Select Innova</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOKING -->
+    <section id="booking">
+        <div class="container">
+            <div class="section-title centered">
+                <span class="section-tag">Ready To Ride?</span>
+                <h2>Book Your <span>Ride</span></h2>
+                <div class="gold-line"></div>
+            </div>
+            <div class="booking-container">
+                <div class="form-card">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="name" placeholder="Your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="phone" placeholder="+91 00000 00000" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Pickup Location</label>
+                            <input type="text" id="pickup" placeholder="Enter area / address" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Drop Location</label>
+                            <input type="text" id="drop" placeholder="Enter destination">
+                        </div>
+                        <div class="form-group">
+                            <label>Trip Type</label>
+                            <select id="tripType" onchange="updateCalcType()">
+                                <option value="Local">Local Trip</option>
+                                <option value="Outstation">Outstation</option>
+                                <option value="Hourly">Hourly Package</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label id="unitLabel">Estimated KM</label>
+                            <input type="number" id="units" value="1" min="1" oninput="calculateTotal()">
+                        </div>
+                        <div class="form-group full">
+                            <label>Date & Time</label>
+                            <input type="datetime-local" id="dateTime" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="summary-box">
+                    <div class="summary-header">
+                        <i class="fas fa-receipt summary-icon"></i>
+                        <h3>Booking Summary</h3>
+                    </div>
+                    <div class="summary-body">
+                        <div class="summary-item">
+                            <span>Vehicle</span>
+                            <span id="sum-car">Not selected</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Trip Type</span>
+                            <span id="sum-type">Local</span>
+                        </div>
+                        <div class="summary-item">
+                            <span id="sum-unit-label">Distance</span>
+                            <span id="sum-unit-val">1 km</span>
+                        </div>
+                        <div class="total-row">
+                            <span class="total-label">Estimated Total</span>
+                            <span class="total-price" id="sum-total">₹0</span>
+                        </div>
+                    </div>
+                    <div class="summary-footer">
+                        <button class="confirm-btn" onclick="confirmBooking()">
+                            <i class="fab fa-whatsapp" style="margin-right:8px;font-size:1rem;"></i> Confirm via WhatsApp
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <span class="logo-main">TIRU TRAVELS</span>
+                        <span class="logo-sub">Premium Cab Service</span>
+                    </div>
+                    <p>Your trusted travel partner for comfortable and reliable rides across Tirupati and beyond. Available 24/7 for your convenience.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#cars">Fleet</a></li>
+                        <li><a href="#booking">Book a Ride</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="tel:+919876543210"><i class="fas fa-phone" style="width:16px;margin-right:8px;color:var(--gold);"></i>+91 70756 31320</a></li>
+                        <li><a href="https://wa.me/919876543210"><i class="fab fa-whatsapp" style="width:16px;margin-right:8px;color:var(--gold);"></i>WhatsApp Us</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt" style="width:16px;margin-right:8px;color:var(--gold);"></i>Tirupati, AP</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2024 Tiru Travels. All rights reserved.</span>
+                <span>Designed with ♥ for premium travel</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING BTNS -->
+    <div class="floating-btns">
+        <a href="tel:+919876543210" class="float-btn call-btn" title="Call Us"><i class="fas fa-phone"></i></a>
+        <a href="https://wa.me/919876543210?text=Hello Tiru Travels, I have an inquiry." class="float-btn wa-btn" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    </div>
+
+    <script>
+        // ── Config ──────────────────────────────────────────────────────────────
+        // Change this to your deployed backend URL in production
+        // e.g. "https://tiru-travels-api.onrender.com"
+        const API_BASE = 'http://localhost:5000';
+
+        // ── State ──
+        let bookingData = { carName: '', carType: '', pricePerKm: 0, pricePerHour: 0, total: 0 };
+
+        // ── Header scroll ──
+        window.addEventListener('scroll', () => {
+            document.getElementById('header').classList.toggle('scrolled', window.scrollY > 40);
+        });
+
+        // ── Mobile menu ──
+        function toggleMenu() {
+            document.getElementById('mobileMenu').classList.toggle('open');
+        }
+
+        // ── Car select ──
+        // carType must be exactly "Sedan" | "SUV" | "Innova" (matches backend enum)
+        function selectCar(name, pKm, pHr, cardId, carType) {
+            bookingData.carName = name;
+            bookingData.carType = carType || name; // fallback
+            bookingData.pricePerKm = pKm;
+            bookingData.pricePerHour = pHr;
+
+            document.getElementById('sum-car').innerText = name;
+
+            document.querySelectorAll('.car-card').forEach(c => c.classList.remove('selected'));
+            document.getElementById(cardId).classList.add('selected');
+
+            calculateTotal();
+            setTimeout(() => window.location.href = "#booking", 150);
+        }
+
+        // ── Trip type ──
+        function updateCalcType() {
+            const type = document.getElementById('tripType').value;
+            const isHourly = type === 'Hourly';
+            document.getElementById('unitLabel').innerText = isHourly ? "Number of Hours" : "Estimated KM";
+            document.getElementById('sum-unit-label').innerText = isHourly ? "Duration" : "Distance";
+            calculateTotal();
+        }
+
+        // ── Calculate total ──
+        function calculateTotal() {
+            const type = document.getElementById('tripType').value;
+            const units = parseFloat(document.getElementById('units').value) || 0;
+
+            if (!bookingData.carName) return;
+
+            let total = type === 'Hourly'
+                ? units * bookingData.pricePerHour
+                : units * bookingData.pricePerKm;
+
+            bookingData.total = total;
+            document.getElementById('sum-total').innerText = "Rs. " + total.toLocaleString('en-IN');
+            document.getElementById('sum-type').innerText = type;
+            document.getElementById('sum-unit-val').innerText = type === 'Hourly' ? units + " Hrs" : units + " km";
+        }
+
+        // ── Save booking to backend ──────────────────────────────────────────────
+        async function saveBookingToAPI(payload) {
+            try {
+                const res = await fetch(`${API_BASE}/api/bookings`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload),
+                });
+                const json = await res.json();
+                if (json.success) {
+                    console.log('✅ Booking saved to DB. ID:', json.data._id);
+                    return json.data._id;
+                } else {
+                    console.warn('⚠ API booking failed:', json.message);
+                    return null;
+                }
+            } catch (err) {
+                // Backend not running? Don't block WhatsApp flow
+                console.warn('⚠ Could not reach backend, proceeding with WhatsApp only.', err.message);
+                return null;
+            }
+        }
+
+        // ── Confirm booking ──────────────────────────────────────────────────────
+        async function confirmBooking() {
+            const name     = document.getElementById('name').value.trim();
+            const phone    = document.getElementById('phone').value.trim();
+            const pickup   = document.getElementById('pickup').value.trim();
+            const drop     = document.getElementById('drop').value.trim();
+            const tripType = document.getElementById('tripType').value;
+            const units    = parseFloat(document.getElementById('units').value) || 0;
+            const dateTime = document.getElementById('dateTime').value;
+
+            if (!name || !phone || !pickup || !bookingData.carName) {
+                alert("Please fill in your details and select a vehicle first.");
+                return;
+            }
+            if (!dateTime) {
+                alert("Please select a date & time.");
+                return;
+            }
+
+            document.getElementById('loader').style.display = 'flex';
+
+            // Map frontend tripType → backend expected values
+            const backendTripType = tripType === 'Hourly' ? 'Hourly' : 'KM';
+
+            // Build API payload
+            const apiPayload = {
+                name,
+                phone,
+                pickup,
+                drop:     drop || '',
+                carType:  bookingData.carType,
+                tripType: backendTripType,
+                hours:    backendTripType === 'Hourly' ? units : undefined,
+                distance: backendTripType === 'KM'     ? units : undefined,
+                price:    bookingData.total,
+                date:     dateTime,
+            };
+
+            // Save to backend (non-blocking — WhatsApp opens regardless)
+            const bookingId = await saveBookingToAPI(apiPayload);
+
+            // Build WhatsApp message
+            const idLine = bookingId ? `*Booking ID:* ${bookingId}\n` : '';
+            const msg =
+                `*Tiru Travels - Booking Request*\n` +
+                `----------------------------\n` +
+                `${idLine}` +
+                `*Name:* ${name}\n` +
+                `*Phone:* ${phone}\n` +
+                `*Vehicle:* ${bookingData.carName}\n` +
+                `*Trip Type:* ${tripType}\n` +
+                `*Pickup:* ${pickup}\n` +
+                `*Drop:* ${drop || 'Not specified'}\n` +
+                `*Date & Time:* ${dateTime}\n` +
+                `*${tripType === 'Hourly' ? 'Hours' : 'Distance'}:* ${units}\n` +
+                `----------------------------\n` +
+                `*Estimated Total: Rs. ${bookingData.total.toLocaleString('en-IN')}*\n` +
+                `Please confirm my booking.`;
+
+            window.open(`https://wa.me/919876543210?text=${encodeURIComponent(msg)}`, '_blank');
+            document.getElementById('loader').style.display = 'none';
+        }
+
+        // ── Auth Functions ──
+
+        function checkToken() {
+            const token = localStorage.getItem('token');
+            const user = token ? JSON.parse(atob(token.split('.')[1])) : null;
+            if (token && user) {
+                // Update UI for logged in user
+                document.querySelectorAll('.login-btn').forEach(btn => {
+                    btn.textContent = `Hi, ${user.name.split(' ')[0]}`;
+                    btn.href = '#';
+                    btn.classList.remove('btn-primary');
+                    btn.classList.add('btn-outline');
+                    btn.onclick = logout;
+                });
+            }
+        }
+
+        async function handleLoginClick(e) {
+            const token = localStorage.getItem('token');
+            if (token) {
+                logout();
+            } else {
+                window.location.href = 'login.html';
+            }
+        }
+
+        async function handleSignupClick(e) {
+            const token = localStorage.getItem('token');
+            if (token) {
+                logout();
+            } else {
+                window.location.href = 'signup.html';
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            checkToken();
+            location.reload();
+        }
+
+        // Init
+        checkToken();
+    </script>
+</body>
+</html>
